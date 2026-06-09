@@ -107,6 +107,13 @@ CREATE POLICY "own_angol_unlocks" ON angol_section_unlocks FOR ALL USING (auth.u
 CREATE POLICY "own_angol_exam" ON angol_exam_results FOR ALL USING (auth.uid() = user_id);
 CREATE POLICY "own_push" ON push_subscriptions FOR ALL USING (auth.uid() = user_id);
 
+-- Table grants
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon;
+
 -- Kezdő kódok
 INSERT INTO invite_codes (code) VALUES
   ('QUINTESSENCE2025'),
