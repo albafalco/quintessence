@@ -38,7 +38,6 @@ export default async function LoginPage({
             <Link
               href={`/${locale}/auth/register`}
               style={{ color: 'var(--violet-glow)' }}
-              onMouseOver={(e) => (e.currentTarget.style.color = 'var(--violet-glow)')}
             >
               {t('register')}
             </Link>

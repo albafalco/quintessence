@@ -39,9 +39,8 @@ export async function Navbar({ locale }: NavbarProps) {
         <form action={logout}>
           <button
             type="submit"
-            style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
+            className="navbar-logout-btn"
+            style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', background: 'none', border: 'none', cursor: 'pointer' }}
           >
             Kilépés
           </button>

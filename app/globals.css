@@ -340,6 +340,11 @@
   .page-fade {
     animation: fadeIn 0.15s ease;
   }
+
+  /* Navbar logout hover */
+  .navbar-logout-btn:hover {
+    color: var(--text-primary) !important;
+  }
 }
 
 @keyframes skeleton-sweep {
