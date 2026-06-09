@@ -4,6 +4,10 @@ import { createServiceClient, createClient } from '@/lib/supabase/server';
 export async function POST(request: NextRequest) {
   const { name, username, email, password, inviteCode } = await request.json();
 
+  console.log('[register] inviteCode received:', inviteCode);
+  console.log('[register] SUPABASE_URL:', process.env.NEXT_PUBLIC_SUPABASE_URL?.substring(0, 30));
+  console.log('[register] SERVICE_KEY prefix:', process.env.SUPABASE_SERVICE_ROLE_KEY?.substring(0, 20));
+
   // Use service role to check invite codes (bypasses RLS)
   const serviceSupabase = await createServiceClient();
 
@@ -14,8 +18,11 @@ export async function POST(request: NextRequest) {
     .eq('is_used', false)
     .single();
 
+  console.log('[register] invite:', JSON.stringify(invite));
+  console.log('[register] inviteError:', JSON.stringify(inviteError));
+
   if (inviteError || !invite) {
-    return NextResponse.json({ error: 'Érvénytelen vagy már használt meghívókód' }, { status: 400 });
+    return NextResponse.json({ error: 'Érvénytelen vagy már használt meghívókód', debug: inviteError?.message }, { status: 400 });
   }
 
   // Sign up via regular client
