@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "dashboard": "Pannello",
+    "profile": "Profilo",
+    "modules": "Moduli",
+    "magia": "Magia",
+    "angol": "Inglese Creativo"
+  },
+  "auth": {
+    "login": "Accedi",
+    "register": "Registrati",
+    "logout": "Esci",
+    "email": "Indirizzo e-mail",
+    "password": "Password",
+    "name": "Nome completo",
+    "username": "Nome utente",
+    "inviteCode": "Codice di invito",
+    "loginButton": "Accedi",
+    "registerButton": "Registrati",
+    "noAccount": "Non hai un account?",
+    "hasAccount": "Hai già un account?",
+    "invalidCode": "Codice di invito non valido o già utilizzato",
+    "passwordMin": "La password deve essere di almeno 8 caratteri",
+    "usernameFormat": "Sono consentiti solo lettere minuscole, numeri, - e _"
+  },
+  "modules": {
+    "magia": {
+      "title": "Magia",
+      "subtitle": "Il cammino della vera iniziazione"
+    },
+    "angol": {
+      "title": "Inglese Creativo",
+      "subtitle": "Apprendimento dell'inglese per principianti"
+    }
+  },
+  "magia": {
+    "fokozat": "Livello",
+    "szellem": "Formazione Spirituale",
+    "lelek": "Formazione dell'Anima",
+    "test": "Formazione Corporea",
+    "journal": "Diario Magico",
+    "exercises": "Esercizi",
+    "completed": "Completato",
+    "markDone": "Segna come fatto",
+    "notes": "Note",
+    "addJournal": "+ Voce nel diario",
+    "editEntry": "Modifica",
+    "deleteEntry": "Elimina",
+    "saveEntry": "Salva",
+    "cancelEntry": "Annulla",
+    "progress": "Progresso",
+    "duration": "Durata consigliata"
+  },
+  "angol": {
+    "vocabulary": "Vocabolario",
+    "grammar": "Grammatica",
+    "practice": "Pratica",
+    "exam": "Esame",
+    "locked": "Bloccato",
+    "pass": "Superato",
+    "fail": "Non superato",
+    "score": "Punteggio",
+    "listen": "Ascoltare",
+    "speak": "Dettatura",
+    "write": "Scrivere",
+    "flip": "Girare",
+    "next": "Successivo",
+    "previous": "Precedente",
+    "check": "Verifica",
+    "correct": "Corretto!",
+    "incorrect": "Errato",
+    "passThreshold": "Min. 80% per superare",
+    "shuffle": "Mescola",
+    "startExam": "Inizia esame",
+    "tryAgain": "Riprova",
+    "backToPractice": "Torna alla pratica",
+    "nextSection": "Sezione successiva →",
+    "examResult": "Risultato esame",
+    "passed": "SUPERATO CON SUCCESSO",
+    "failed": "NON SUPERATO",
+    "correct_count": "Corrette",
+    "incorrect_count": "Errate",
+    "dictation": "Dettatura",
+    "englishTranslation": "Traduzione in inglese",
+    "vocabulary_explanation": "Spiegazione del vocabolario",
+    "grammar_title": "Grammatica I."
+  },
+  "dashboard": {
+    "greeting": "Benvenuto, {name}!",
+    "continue": "Continua →",
+    "lastActivity": "Ultima attività",
+    "currentLevel": "Livello attuale"
+  },
+  "profile": {
+    "title": "Profilo",
+    "personalData": "Dati personali",
+    "display": "Visualizzazione",
+    "preferredLanguage": "Lingua preferita",
+    "pushNotifications": "Notifiche push",
+    "pushEnabled": "Attiva notifiche push",
+    "magiaReminder": "Promemoria giornaliero Magia",
+    "anglolReminder": "Promemoria giornaliero Inglese",
+    "changePassword": "Cambia password",
+    "newPassword": "Nuova password",
+    "confirmPassword": "Conferma password",
+    "save": "Salva",
+    "saved": "Salvato!",
+    "notModifiable": "Non modificabile"
+  },
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Si è verificato un errore",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "back": "Indietro"
+  }
+}

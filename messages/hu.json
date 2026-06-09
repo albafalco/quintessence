@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "dashboard": "Vezérlőpult",
+    "profile": "Profil",
+    "modules": "Modulok",
+    "magia": "Mágia",
+    "angol": "Kreatív Angol"
+  },
+  "auth": {
+    "login": "Bejelentkezés",
+    "register": "Regisztráció",
+    "logout": "Kijelentkezés",
+    "email": "E-mail cím",
+    "password": "Jelszó",
+    "name": "Teljes név",
+    "username": "Felhasználónév",
+    "inviteCode": "Meghívókód",
+    "loginButton": "Bejelentkezés",
+    "registerButton": "Regisztráció",
+    "noAccount": "Még nincs fiókod?",
+    "hasAccount": "Már van fiókod?",
+    "invalidCode": "Érvénytelen vagy már használt meghívókód",
+    "passwordMin": "A jelszónak legalább 8 karakter hosszúnak kell lennie",
+    "usernameFormat": "Csak kisbetű, szám, - és _ megengedett"
+  },
+  "modules": {
+    "magia": {
+      "title": "Mágia",
+      "subtitle": "Az igazi beavatás útja"
+    },
+    "angol": {
+      "title": "Kreatív Angol",
+      "subtitle": "Kezdő angol nyelvtanulás"
+    }
+  },
+  "magia": {
+    "fokozat": "Fokozat",
+    "szellem": "Szellemiskolázás",
+    "lelek": "Lélekiskolázás",
+    "test": "Testiskolázás",
+    "journal": "Mágikus Napló",
+    "exercises": "Gyakorlatok",
+    "completed": "Elvégezve",
+    "markDone": "Megjelölés kész",
+    "notes": "Megjegyzések",
+    "addJournal": "+ Napló bejegyzés",
+    "editEntry": "Szerkesztés",
+    "deleteEntry": "Törlés",
+    "saveEntry": "Mentés",
+    "cancelEntry": "Mégse",
+    "progress": "Haladás",
+    "duration": "Javasolt időtartam"
+  },
+  "angol": {
+    "vocabulary": "Szólap",
+    "grammar": "Nyelvtan",
+    "practice": "Gyakorlás",
+    "exam": "Vizsga",
+    "locked": "Zárolt",
+    "pass": "Átment",
+    "fail": "Nem sikerült",
+    "score": "Eredmény",
+    "listen": "Hallgatás",
+    "speak": "Diktálás",
+    "write": "Írás",
+    "flip": "Fordítás",
+    "next": "Következő",
+    "previous": "Előző",
+    "check": "Ellenőrzés",
+    "correct": "Helyes!",
+    "incorrect": "Helytelen",
+    "passThreshold": "Min. 80% az átlépéshez",
+    "shuffle": "Keverés",
+    "startExam": "Vizsga indítása",
+    "tryAgain": "Újra próbálom",
+    "backToPractice": "Visszatérés a gyakorláshoz",
+    "nextSection": "Következő szakasz →",
+    "examResult": "Vizsga Eredmény",
+    "passed": "SIKERESEN TELJESÍTVE",
+    "failed": "NEM SIKERÜLT",
+    "correct_count": "Helyes",
+    "incorrect_count": "Helytelen",
+    "dictation": "Diktálás",
+    "englishTranslation": "Angol fordítás",
+    "vocabulary_explanation": "Szólap Magyarázat",
+    "grammar_title": "Nyelvtan I."
+  },
+  "dashboard": {
+    "greeting": "Üdvözlet, {name}!",
+    "continue": "Folytatás →",
+    "lastActivity": "Legutóbb",
+    "currentLevel": "Aktuális fokozat"
+  },
+  "profile": {
+    "title": "Profil",
+    "personalData": "Személyes adatok",
+    "display": "Megjelenítés",
+    "preferredLanguage": "Preferált nyelv",
+    "pushNotifications": "Push értesítések",
+    "pushEnabled": "Push értesítések engedélyezése",
+    "magiaReminder": "Mágia napi emlékeztető",
+    "anglolReminder": "Angol napi emlékeztető",
+    "changePassword": "Jelszó módosítás",
+    "newPassword": "Új jelszó",
+    "confirmPassword": "Jelszó megerősítése",
+    "save": "Mentés",
+    "saved": "Mentve!",
+    "notModifiable": "Nem módosítható"
+  },
+  "common": {
+    "loading": "Betöltés...",
+    "error": "Hiba történt",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "delete": "Törlés",
+    "edit": "Szerkesztés",
+    "back": "Vissza"
+  }
+}

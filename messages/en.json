@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "modules": "Modules",
+    "magia": "Magic",
+    "angol": "Creative English"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "email": "Email address",
+    "password": "Password",
+    "name": "Full name",
+    "username": "Username",
+    "inviteCode": "Invite code",
+    "loginButton": "Sign in",
+    "registerButton": "Sign up",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "invalidCode": "Invalid or already used invite code",
+    "passwordMin": "Password must be at least 8 characters",
+    "usernameFormat": "Only lowercase letters, numbers, - and _ allowed"
+  },
+  "modules": {
+    "magia": {
+      "title": "Magic",
+      "subtitle": "The path of true initiation"
+    },
+    "angol": {
+      "title": "Creative English",
+      "subtitle": "Beginner English learning"
+    }
+  },
+  "magia": {
+    "fokozat": "Level",
+    "szellem": "Spirit Training",
+    "lelek": "Soul Training",
+    "test": "Body Training",
+    "journal": "Magic Journal",
+    "exercises": "Exercises",
+    "completed": "Completed",
+    "markDone": "Mark as done",
+    "notes": "Notes",
+    "addJournal": "+ Journal entry",
+    "editEntry": "Edit",
+    "deleteEntry": "Delete",
+    "saveEntry": "Save",
+    "cancelEntry": "Cancel",
+    "progress": "Progress",
+    "duration": "Suggested duration"
+  },
+  "angol": {
+    "vocabulary": "Vocabulary",
+    "grammar": "Grammar",
+    "practice": "Practice",
+    "exam": "Exam",
+    "locked": "Locked",
+    "pass": "Passed",
+    "fail": "Failed",
+    "score": "Score",
+    "listen": "Listen",
+    "speak": "Dictation",
+    "write": "Write",
+    "flip": "Flip",
+    "next": "Next",
+    "previous": "Previous",
+    "check": "Check",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "passThreshold": "Min. 80% to pass",
+    "shuffle": "Shuffle",
+    "startExam": "Start Exam",
+    "tryAgain": "Try again",
+    "backToPractice": "Back to practice",
+    "nextSection": "Next section →",
+    "examResult": "Exam Result",
+    "passed": "SUCCESSFULLY PASSED",
+    "failed": "FAILED",
+    "correct_count": "Correct",
+    "incorrect_count": "Incorrect",
+    "dictation": "Dictation",
+    "englishTranslation": "English translation",
+    "vocabulary_explanation": "Vocabulary Explanation",
+    "grammar_title": "Grammar I."
+  },
+  "dashboard": {
+    "greeting": "Welcome, {name}!",
+    "continue": "Continue →",
+    "lastActivity": "Last activity",
+    "currentLevel": "Current level"
+  },
+  "profile": {
+    "title": "Profile",
+    "personalData": "Personal data",
+    "display": "Display",
+    "preferredLanguage": "Preferred language",
+    "pushNotifications": "Push notifications",
+    "pushEnabled": "Enable push notifications",
+    "magiaReminder": "Magic daily reminder",
+    "anglolReminder": "English daily reminder",
+    "changePassword": "Change password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "save": "Save",
+    "saved": "Saved!",
+    "notModifiable": "Not modifiable"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back"
+  }
+}
