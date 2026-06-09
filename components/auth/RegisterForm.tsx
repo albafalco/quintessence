@@ -3,14 +3,24 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Key } from 'lucide-react';
 
 interface RegisterFormProps {
   locale: string;
 }
+
+const labelStyle: React.CSSProperties = { color: 'var(--text-secondary)', fontSize: '0.8125rem', fontWeight: 500, marginBottom: '6px', display: 'block' };
+const inputStyle: React.CSSProperties = {
+  background: 'var(--bg-base)',
+  border: '1px solid rgba(124, 58, 237, 0.2)',
+  borderRadius: '8px',
+  padding: '10px 14px',
+  color: 'var(--text-primary)',
+  fontSize: '0.9375rem',
+  width: '100%',
+  outline: 'none',
+  transition: 'border-color 0.15s, box-shadow 0.15s',
+};
 
 export function RegisterForm({ locale }: RegisterFormProps) {
   const t = useTranslations('auth');
@@ -21,6 +31,15 @@ export function RegisterForm({ locale }: RegisterFormProps) {
 
   function update(field: string, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
+  }
+
+  function handleFocus(e: React.FocusEvent<HTMLInputElement>) {
+    e.target.style.borderColor = 'var(--violet-mid)';
+    e.target.style.boxShadow = '0 0 0 3px rgba(124, 58, 237, 0.12)';
+  }
+  function handleBlur(e: React.FocusEvent<HTMLInputElement>) {
+    e.target.style.borderColor = 'rgba(124, 58, 237, 0.2)';
+    e.target.style.boxShadow = 'none';
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -40,7 +59,6 @@ export function RegisterForm({ locale }: RegisterFormProps) {
       return;
     }
 
-    // Server action via API route for invite validation
     const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -58,34 +76,96 @@ export function RegisterForm({ locale }: RegisterFormProps) {
     }
   }
 
-  const inputCls = 'bg-[#0f0f1a] border-[#2d2d3f] text-white';
-
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-1.5">
-        <Label className="text-slate-300">{t('name')}</Label>
-        <Input value={form.name} onChange={(e) => update('name', e.target.value)} required className={inputCls} />
+      <div>
+        <label style={labelStyle}>{t('name')}</label>
+        <input
+          value={form.name}
+          onChange={(e) => update('name', e.target.value)}
+          required
+          style={inputStyle}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+        />
       </div>
-      <div className="space-y-1.5">
-        <Label className="text-slate-300">{t('username')}</Label>
-        <Input value={form.username} onChange={(e) => update('username', e.target.value)} required pattern="[a-z0-9_-]+" className={inputCls} />
+      <div>
+        <label style={labelStyle}>{t('username')}</label>
+        <input
+          value={form.username}
+          onChange={(e) => update('username', e.target.value)}
+          required
+          pattern="[a-z0-9_-]+"
+          placeholder="csak kisbetű, szám, - és _"
+          style={{ ...inputStyle, fontFamily: 'JetBrains Mono, monospace' }}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+        />
       </div>
-      <div className="space-y-1.5">
-        <Label className="text-slate-300">{t('email')}</Label>
-        <Input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} required className={inputCls} />
+      <div>
+        <label style={labelStyle}>{t('email')}</label>
+        <input
+          type="email"
+          value={form.email}
+          onChange={(e) => update('email', e.target.value)}
+          required
+          style={inputStyle}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+        />
       </div>
-      <div className="space-y-1.5">
-        <Label className="text-slate-300">{t('password')}</Label>
-        <Input type="password" value={form.password} onChange={(e) => update('password', e.target.value)} required minLength={8} className={inputCls} />
+      <div>
+        <label style={labelStyle}>{t('password')}</label>
+        <input
+          type="password"
+          value={form.password}
+          onChange={(e) => update('password', e.target.value)}
+          required
+          minLength={8}
+          style={inputStyle}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+        />
       </div>
-      <div className="space-y-1.5">
-        <Label className="text-slate-300">{t('inviteCode')}</Label>
-        <Input value={form.inviteCode} onChange={(e) => update('inviteCode', e.target.value)} required className={inputCls} />
+      <div>
+        <label style={labelStyle}>{t('inviteCode')}</label>
+        <div style={{ position: 'relative' }}>
+          <Key
+            size={16}
+            style={{
+              position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)',
+              color: 'var(--gold-mid)', pointerEvents: 'none',
+            }}
+          />
+          <input
+            value={form.inviteCode}
+            onChange={(e) => update('inviteCode', e.target.value.toUpperCase())}
+            required
+            style={{
+              ...inputStyle,
+              paddingLeft: '38px',
+              fontFamily: 'JetBrains Mono, monospace',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+            }}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+          />
+        </div>
       </div>
-      {error && <p className="text-red-400 text-sm">{error}</p>}
-      <Button type="submit" disabled={loading} className="w-full bg-violet-600 hover:bg-violet-700 text-white">
+
+      {error && (
+        <p style={{ color: 'var(--error)', fontSize: '0.8125rem' }}>{error}</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="btn-primary w-full"
+        style={{ marginTop: '8px' }}
+      >
         {loading ? '...' : t('registerButton')}
-      </Button>
+      </button>
     </form>
   );
 }

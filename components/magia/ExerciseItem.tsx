@@ -3,9 +3,7 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import type { Gyakorlat } from '@/lib/magia-data';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
+import { Notebook } from 'lucide-react';
 
 interface ProgressRow {
   id: string;
@@ -27,19 +25,21 @@ export function ExerciseItem({ exercise, section, fokozatId, userId, progressRow
   const [showNotes, setShowNotes] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  async function toggleCompleted(checked: boolean) {
+  async function toggleCompleted() {
+    if (saving) return;
+    const next = !completed;
     setSaving(true);
+    setCompleted(next);
     const supabase = createClient();
     await supabase.from('magia_progress').upsert({
       user_id: userId,
       fokozat: fokozatId,
       section,
       exercise_key: exercise.key,
-      completed: checked,
-      completed_at: checked ? new Date().toISOString() : null,
+      completed: next,
+      completed_at: next ? new Date().toISOString() : null,
       notes,
     }, { onConflict: 'user_id,fokozat,section,exercise_key' });
-    setCompleted(checked);
     setSaving(false);
   }
 
@@ -59,41 +59,97 @@ export function ExerciseItem({ exercise, section, fokozatId, userId, progressRow
   }
 
   return (
-    <div className={`bg-[#1e1e2e] rounded-xl p-4 border transition-colors ${completed ? 'border-violet-600/40' : 'border-[#2d2d3f]'}`}>
+    <div
+      style={{
+        background: completed ? 'rgba(124, 58, 237, 0.04)' : 'var(--bg-surface)',
+        border: `1px solid ${completed ? 'rgba(124, 58, 237, 0.3)' : 'rgba(124, 58, 237, 0.1)'}`,
+        borderRadius: '10px',
+        padding: '14px 16px',
+        transition: 'border-color 0.2s, background 0.2s',
+      }}
+    >
       <div className="flex items-start gap-3">
-        <Checkbox
-          checked={completed}
-          onCheckedChange={toggleCompleted}
+        {/* Custom SVG checkbox */}
+        <button
+          onClick={toggleCompleted}
           disabled={saving}
-          className="mt-1 border-violet-600 data-[state=checked]:bg-violet-600"
-        />
-        <div className="flex-1">
-          <h3 className={`font-medium mb-1 ${completed ? 'text-slate-400 line-through' : 'text-white'}`}>
+          style={{
+            width: '20px',
+            height: '20px',
+            borderRadius: '5px',
+            border: `2px solid ${completed ? 'var(--violet-core)' : 'rgba(124, 58, 237, 0.4)'}`,
+            background: completed ? 'var(--violet-core)' : 'transparent',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            marginTop: '2px',
+            cursor: 'pointer',
+            transition: 'background 0.2s, border-color 0.2s',
+          }}
+        >
+          {completed && (
+            <svg
+              width="11" height="9" viewBox="0 0 11 9" fill="none"
+              style={{ animation: 'fadeIn 0.2s ease' }}
+            >
+              <path d="M1 4L4.5 7.5L10 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </button>
+
+        <div className="flex-1 min-w-0">
+          <h3
+            style={{
+              fontSize: '0.9375rem',
+              fontWeight: 500,
+              color: completed ? 'var(--text-muted)' : 'var(--text-primary)',
+              textDecoration: completed ? 'line-through' : 'none',
+              marginBottom: '4px',
+            }}
+          >
             {exercise.cim}
           </h3>
-          <p className="text-sm text-slate-400 leading-relaxed">{exercise.leiras}</p>
+          <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            {exercise.leiras}
+          </p>
           <button
             onClick={() => setShowNotes(!showNotes)}
-            className="mt-2 text-xs text-violet-400 hover:text-violet-300"
+            className="flex items-center gap-1.5 mt-2"
+            style={{ fontSize: '0.75rem', color: 'var(--violet-glow)', background: 'none', border: 'none', cursor: 'pointer' }}
           >
-            {showNotes ? '▲ Megjegyzések elrejtése' : '▼ Megjegyzések'}
+            <Notebook size={13} strokeWidth={1.5} />
+            {showNotes ? 'Elrejtés' : 'Megjegyzések'}
           </button>
+
           {showNotes && (
-            <div className="mt-2 space-y-2">
-              <Textarea
+            <div className="mt-3 space-y-2">
+              <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Ide írhatod a megjegyzéseid..."
-                className="bg-[#0f0f1a] border-[#2d2d3f] text-white text-sm min-h-[80px]"
+                rows={3}
+                style={{
+                  width: '100%',
+                  background: 'var(--bg-base)',
+                  border: '1px solid rgba(124, 58, 237, 0.2)',
+                  borderRadius: '8px',
+                  padding: '8px 12px',
+                  color: 'var(--text-primary)',
+                  fontSize: '0.8125rem',
+                  resize: 'vertical',
+                  outline: 'none',
+                  fontFamily: 'var(--font-sans)',
+                }}
               />
-              <Button
-                size="sm"
+              <button
                 onClick={saveNotes}
                 disabled={saving}
-                className="bg-violet-600 hover:bg-violet-700 text-white text-xs"
+                className="btn-primary"
+                style={{ padding: '6px 16px', fontSize: '0.8125rem' }}
               >
                 {saving ? '...' : 'Mentés'}
-              </Button>
+              </button>
             </div>
           )}
         </div>

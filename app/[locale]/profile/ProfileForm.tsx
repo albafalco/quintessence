@@ -4,20 +4,15 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Separator } from '@/components/ui/separator';
 import { PushToggle } from '@/components/push/PushToggle';
 
 const LANGUAGES = [
-  { value: 'hu', label: 'Magyar' },
-  { value: 'en', label: 'English' },
-  { value: 'de', label: 'Deutsch' },
-  { value: 'es', label: 'Español' },
-  { value: 'it', label: 'Italiano' },
+  { value: 'hu', flag: '🇭🇺', label: 'Magyar' },
+  { value: 'en', flag: '🇬🇧', label: 'English' },
+  { value: 'de', flag: '🇩🇪', label: 'Deutsch' },
+  { value: 'es', flag: '🇪🇸', label: 'Español' },
+  { value: 'it', flag: '🇮🇹', label: 'Italiano' },
 ];
 
 interface Profile {
@@ -36,6 +31,48 @@ interface ProfileFormProps {
   locale: string;
 }
 
+const sectionStyle: React.CSSProperties = {
+  background: 'var(--bg-surface)',
+  border: '1px solid rgba(124, 58, 237, 0.12)',
+  borderRadius: '12px',
+  overflow: 'hidden',
+};
+
+const sectionHeaderStyle: React.CSSProperties = {
+  padding: '12px 20px',
+  borderBottom: '1px solid rgba(124, 58, 237, 0.08)',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+};
+
+const sectionTitleStyle: React.CSSProperties = {
+  fontFamily: 'Cinzel, serif',
+  fontSize: '0.875rem',
+  fontWeight: 600,
+  letterSpacing: '0.04em',
+  color: 'var(--text-primary)',
+};
+
+const labelStyle: React.CSSProperties = {
+  color: 'var(--text-secondary)',
+  fontSize: '0.8125rem',
+  fontWeight: 500,
+  display: 'block',
+  marginBottom: '6px',
+};
+
+const inputStyle: React.CSSProperties = {
+  background: 'var(--bg-base)',
+  border: '1px solid rgba(124, 58, 237, 0.2)',
+  borderRadius: '8px',
+  padding: '10px 14px',
+  color: 'var(--text-primary)',
+  fontSize: '0.9375rem',
+  width: '100%',
+  outline: 'none',
+};
+
 export function ProfileForm({ profile, email, locale }: ProfileFormProps) {
   const t = useTranslations('profile');
   const router = useRouter();
@@ -50,7 +87,6 @@ export function ProfileForm({ profile, email, locale }: ProfileFormProps) {
   async function handleSave() {
     setLoading(true);
     const supabase = createClient();
-
     await supabase.from('profiles').update({
       name,
       preferred_language: lang,
@@ -67,7 +103,6 @@ export function ProfileForm({ profile, email, locale }: ProfileFormProps) {
     setLoading(false);
     setTimeout(() => setSaved(false), 2000);
 
-    // Redirect to new locale if changed
     if (lang !== locale) {
       router.push(`/${lang}/profile`);
     } else {
@@ -75,92 +110,141 @@ export function ProfileForm({ profile, email, locale }: ProfileFormProps) {
     }
   }
 
-  const inputCls = 'bg-[#0f0f1a] border-[#2d2d3f] text-white';
-
   return (
-    <div className="space-y-6">
-      {/* Személyes adatok */}
-      <div className="bg-[#1e1e2e] rounded-2xl p-6 border border-[#2d2d3f] space-y-4">
-        <h2 className="font-heading font-semibold text-white">{t('personalData')}</h2>
-        <div className="space-y-1.5">
-          <Label className="text-slate-300">{t('title') === 'Profil' ? 'Teljes név' : 'Full name'}</Label>
-          <Input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
+    <div className="space-y-5">
+      {/* Personal data */}
+      <div style={sectionStyle}>
+        <div style={sectionHeaderStyle}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--violet-core)', display: 'inline-block', flexShrink: 0 }} />
+          <span style={sectionTitleStyle}>{t('personalData')}</span>
         </div>
-        <div className="space-y-1.5">
-          <Label className="text-slate-400">Felhasználónév <span className="text-xs">({t('notModifiable')})</span></Label>
-          <Input value={profile.username} disabled className={`${inputCls} opacity-50`} />
-        </div>
-        <div className="space-y-1.5">
-          <Label className="text-slate-400">Email <span className="text-xs">({t('notModifiable')})</span></Label>
-          <Input value={email} disabled className={`${inputCls} opacity-50`} />
+        <div style={{ padding: '20px' }} className="space-y-4">
+          <div>
+            <label style={labelStyle}>Teljes név</label>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              style={inputStyle}
+              onFocus={(e) => { e.target.style.borderColor = 'var(--violet-mid)'; e.target.style.boxShadow = '0 0 0 3px rgba(124,58,237,0.12)'; }}
+              onBlur={(e) => { e.target.style.borderColor = 'rgba(124, 58, 237, 0.2)'; e.target.style.boxShadow = 'none'; }}
+            />
+          </div>
+          <div>
+            <label style={labelStyle}>
+              Felhasználónév <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>({t('notModifiable')})</span>
+            </label>
+            <input
+              value={profile.username}
+              disabled
+              style={{ ...inputStyle, opacity: 0.5, fontFamily: 'JetBrains Mono, monospace', cursor: 'not-allowed' }}
+            />
+          </div>
+          <div>
+            <label style={labelStyle}>
+              Email <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>({t('notModifiable')})</span>
+            </label>
+            <input
+              value={email}
+              disabled
+              style={{ ...inputStyle, opacity: 0.5, cursor: 'not-allowed' }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Megjelenítés */}
-      <div className="bg-[#1e1e2e] rounded-2xl p-6 border border-[#2d2d3f] space-y-4">
-        <h2 className="font-heading font-semibold text-white">{t('display')}</h2>
-        <div className="space-y-1.5">
-          <Label className="text-slate-300">{t('preferredLanguage')}</Label>
-          <Select value={lang} onValueChange={(v) => { if (v) setLang(v); }}>
-            <SelectTrigger className={inputCls}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="bg-[#1e1e2e] border-[#2d2d3f]">
-              {LANGUAGES.map((l) => (
-                <SelectItem key={l.value} value={l.value} className="text-white hover:bg-[#2d2d3f]">
-                  {l.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+      {/* Language */}
+      <div style={sectionStyle}>
+        <div style={sectionHeaderStyle}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--gold-core)', display: 'inline-block', flexShrink: 0 }} />
+          <span style={sectionTitleStyle}>{t('display')}</span>
+        </div>
+        <div style={{ padding: '20px' }}>
+          <label style={labelStyle}>{t('preferredLanguage')}</label>
+          <div className="flex flex-wrap gap-2">
+            {LANGUAGES.map((l) => (
+              <button
+                key={l.value}
+                onClick={() => setLang(l.value)}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: '8px',
+                  border: `1px solid ${lang === l.value ? 'var(--violet-core)' : 'rgba(124, 58, 237, 0.15)'}`,
+                  background: lang === l.value ? 'rgba(124, 58, 237, 0.12)' : 'var(--bg-base)',
+                  color: lang === l.value ? 'var(--violet-glow)' : 'var(--text-secondary)',
+                  fontSize: '0.875rem',
+                  fontWeight: lang === l.value ? 500 : 400,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                }}
+              >
+                <span>{l.flag}</span>
+                <span>{l.label}</span>
+              </button>
+            ))}
+          </div>
           {lang !== 'hu' && (
-            <p className="text-xs text-amber-400">A Kreatív Angol modul csak magyar nyelven érhető el.</p>
+            <p style={{ marginTop: '10px', fontSize: '0.8125rem', color: 'var(--gold-core)' }}>
+              A Kreatív Angol modul csak magyar nyelven érhető el.
+            </p>
           )}
         </div>
       </div>
 
-      {/* Push értesítések */}
-      <div className="bg-[#1e1e2e] rounded-2xl p-6 border border-[#2d2d3f] space-y-4">
-        <h2 className="font-heading font-semibold text-white">{t('pushNotifications')}</h2>
-        <PushToggle userId={profile.id} pushEnabled={profile.push_enabled} />
-        {profile.push_enabled && (
-          <>
-            <Separator className="bg-[#2d2d3f]" />
-            <div className="flex items-center justify-between">
-              <Label className="text-slate-300">{t('magiaReminder')}</Label>
-              <Switch checked={pushMagia} onCheckedChange={setPushMagia} />
-            </div>
-            <div className="flex items-center justify-between">
-              <Label className="text-slate-300">{t('anglolReminder')}</Label>
-              <Switch checked={pushAngol} onCheckedChange={setPushAngol} />
-            </div>
-          </>
-        )}
+      {/* Push notifications */}
+      <div style={sectionStyle}>
+        <div style={sectionHeaderStyle}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--violet-glow)', display: 'inline-block', flexShrink: 0 }} />
+          <span style={sectionTitleStyle}>{t('pushNotifications')}</span>
+        </div>
+        <div style={{ padding: '20px' }} className="space-y-4">
+          <PushToggle userId={profile.id} pushEnabled={profile.push_enabled} />
+          {profile.push_enabled && (
+            <>
+              <div style={{ height: '1px', background: 'rgba(124, 58, 237, 0.08)' }} />
+              <div className="flex items-center justify-between">
+                <label style={{ ...labelStyle, marginBottom: 0 }}>{t('magiaReminder')}</label>
+                <Switch checked={pushMagia} onCheckedChange={setPushMagia} />
+              </div>
+              <div className="flex items-center justify-between">
+                <label style={{ ...labelStyle, marginBottom: 0 }}>{t('anglolReminder')}</label>
+                <Switch checked={pushAngol} onCheckedChange={setPushAngol} />
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
-      {/* Jelszó */}
-      <div className="bg-[#1e1e2e] rounded-2xl p-6 border border-[#2d2d3f] space-y-4">
-        <h2 className="font-heading font-semibold text-white">{t('changePassword')}</h2>
-        <div className="space-y-1.5">
-          <Label className="text-slate-300">{t('newPassword')}</Label>
-          <Input
+      {/* Password */}
+      <div style={sectionStyle}>
+        <div style={sectionHeaderStyle}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--text-muted)', display: 'inline-block', flexShrink: 0 }} />
+          <span style={sectionTitleStyle}>{t('changePassword')}</span>
+        </div>
+        <div style={{ padding: '20px' }}>
+          <label style={labelStyle}>{t('newPassword')}</label>
+          <input
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             minLength={8}
             placeholder="Min. 8 karakter"
-            className={inputCls}
+            style={inputStyle}
+            onFocus={(e) => { e.target.style.borderColor = 'var(--violet-mid)'; e.target.style.boxShadow = '0 0 0 3px rgba(124,58,237,0.12)'; }}
+            onBlur={(e) => { e.target.style.borderColor = 'rgba(124, 58, 237, 0.2)'; e.target.style.boxShadow = 'none'; }}
           />
         </div>
       </div>
 
-      <Button
+      <button
         onClick={handleSave}
         disabled={loading}
-        className="w-full bg-violet-600 hover:bg-violet-700 text-white"
+        className="btn-primary w-full"
       >
         {saved ? t('saved') : loading ? '...' : t('save')}
-      </Button>
+      </button>
     </div>
   );
 }

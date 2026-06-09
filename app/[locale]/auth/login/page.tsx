@@ -11,17 +11,35 @@ export default async function LoginPage({
   const t = await getTranslations('auth');
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center px-4 py-8 relative overflow-hidden">
+      <div className="auth-bg-glow-1" />
+      <div className="auth-bg-glow-2" />
+
+      <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-heading font-bold text-violet-400 mb-2">Quintessence</h1>
-          <p className="text-slate-400">{t('login')}</p>
+          <h1
+            style={{
+              fontFamily: 'Cinzel, serif',
+              fontSize: '1.5rem',
+              letterSpacing: '0.1em',
+              fontWeight: 600,
+              color: 'var(--gold-core)',
+              marginBottom: '0.5rem',
+            }}
+          >
+            ✦ QUINTESSENCE ✦
+          </h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>{t('login')}</p>
         </div>
-        <div className="bg-[#1e1e2e] rounded-2xl p-8 border border-[#2d2d3f]">
+        <div className="auth-card p-8">
           <LoginForm locale={locale} />
-          <p className="mt-6 text-center text-sm text-slate-400">
+          <p className="mt-6 text-center" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
             {t('noAccount')}{' '}
-            <Link href={`/${locale}/auth/register`} className="text-violet-400 hover:text-violet-300">
+            <Link
+              href={`/${locale}/auth/register`}
+              style={{ color: 'var(--violet-glow)' }}
+              onMouseOver={(e) => (e.currentTarget.style.color = 'var(--violet-glow)')}
+            >
               {t('register')}
             </Link>
           </p>

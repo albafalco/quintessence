@@ -4,13 +4,23 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 
 interface LoginFormProps {
   locale: string;
 }
+
+const labelStyle: React.CSSProperties = { color: 'var(--text-secondary)', fontSize: '0.8125rem', fontWeight: 500, marginBottom: '6px', display: 'block' };
+const inputStyle: React.CSSProperties = {
+  background: 'var(--bg-base)',
+  border: '1px solid rgba(124, 58, 237, 0.2)',
+  borderRadius: '8px',
+  padding: '10px 14px',
+  color: 'var(--text-primary)',
+  fontSize: '0.9375rem',
+  width: '100%',
+  outline: 'none',
+  transition: 'border-color 0.15s, box-shadow 0.15s',
+};
 
 export function LoginForm({ locale }: LoginFormProps) {
   const t = useTranslations('auth');
@@ -19,6 +29,15 @@ export function LoginForm({ locale }: LoginFormProps) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  function handleFocus(e: React.FocusEvent<HTMLInputElement>) {
+    e.target.style.borderColor = 'var(--violet-mid)';
+    e.target.style.boxShadow = '0 0 0 3px rgba(124, 58, 237, 0.12)';
+  }
+  function handleBlur(e: React.FocusEvent<HTMLInputElement>) {
+    e.target.style.borderColor = 'rgba(124, 58, 237, 0.2)';
+    e.target.style.boxShadow = 'none';
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -39,36 +58,43 @@ export function LoginForm({ locale }: LoginFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-1.5">
-        <Label htmlFor="email" className="text-slate-300">{t('email')}</Label>
-        <Input
+      <div>
+        <label htmlFor="email" style={labelStyle}>{t('email')}</label>
+        <input
           id="email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="bg-[#0f0f1a] border-[#2d2d3f] text-white"
+          style={inputStyle}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
         />
       </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="password" className="text-slate-300">{t('password')}</Label>
-        <Input
+      <div>
+        <label htmlFor="password" style={labelStyle}>{t('password')}</label>
+        <input
           id="password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          className="bg-[#0f0f1a] border-[#2d2d3f] text-white"
+          style={inputStyle}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
         />
       </div>
-      {error && <p className="text-red-400 text-sm">{error}</p>}
-      <Button
+      {error && (
+        <p style={{ color: 'var(--error)', fontSize: '0.8125rem' }}>{error}</p>
+      )}
+      <button
         type="submit"
         disabled={loading}
-        className="w-full bg-violet-600 hover:bg-violet-700 text-white"
+        className="btn-primary w-full"
+        style={{ marginTop: '8px' }}
       >
         {loading ? '...' : t('loginButton')}
-      </Button>
+      </button>
     </form>
   );
 }

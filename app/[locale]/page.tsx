@@ -59,11 +59,33 @@ export default async function DashboardPage({
         <Navbar locale={locale} />
         <main className="flex-1 p-4 md:p-8 pb-24 md:pb-8">
           <div className="max-w-4xl mx-auto">
-            <div className="mb-8">
-              <h1 className="text-2xl md:text-3xl font-heading font-bold text-white mb-1">
+            <div className="dashboard-hero mb-8 relative">
+              <h1
+                style={{
+                  fontFamily: 'Cinzel, serif',
+                  fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+                  fontWeight: 600,
+                  letterSpacing: '0.04em',
+                  color: 'var(--text-primary)',
+                  marginBottom: '6px',
+                  position: 'relative',
+                  zIndex: 1,
+                }}
+              >
+                <span style={{ color: 'var(--gold-core)', marginRight: '10px' }}>✦</span>
                 {t('greeting', { name: profile.name })}
               </h1>
-              <p className="text-slate-400 capitalize">{today}</p>
+              <p
+                style={{
+                  color: 'var(--text-muted)',
+                  fontSize: '0.875rem',
+                  textTransform: 'capitalize',
+                  position: 'relative',
+                  zIndex: 1,
+                }}
+              >
+                {today}
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
